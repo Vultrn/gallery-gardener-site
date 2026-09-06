@@ -1,0 +1,120 @@
+/* Gallery Gardener — the app's palette, from DesignSystem/Theme.swift.
+   Light-pinned to match the app (ADR-019). No build step, no dependencies, no fonts to fetch. */
+:root {
+  --paper: #FBF8F3;
+  --sand: #F3EDE3;
+  --sand-deep: #E8DFD1;
+  --ink: #2A2721;
+  --ink-secondary: #6B6459;
+  --ink-tertiary: #968E80;
+  --green: #4E7A4E;
+  --green-tint: #E4EDDD;
+  --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  padding: 0 20px 80px;
+}
+
+main { max-width: 640px; margin: 0 auto; }
+
+header { padding: 56px 0 8px; }
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--green);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+.wordmark:hover { color: var(--ink); }
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.updated {
+  color: var(--ink-tertiary);
+  font-size: 14px;
+  margin: 0 0 40px;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 21px;
+  margin: 44px 0 10px;
+  letter-spacing: -0.005em;
+}
+
+p { margin: 0 0 16px; }
+
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--ink); }
+
+/* The lede card — the whole policy in one breath, before anyone scrolls. */
+.lede {
+  background: var(--sand);
+  border-radius: 14px;
+  padding: 24px 26px;
+  margin: 0 0 8px;
+}
+.lede p { margin: 0; font-size: 18px; }
+.lede p + p { margin-top: 12px; }
+.lede strong { font-weight: 600; }
+
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 8px; }
+
+.claims { list-style: none; padding: 0; margin: 0 0 8px; }
+.claims li {
+  background: var(--sand);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 10px;
+}
+.claims strong { display: block; font-family: var(--serif); font-size: 18px; margin-bottom: 4px; }
+.claims span { color: var(--ink-secondary); font-size: 16px; }
+
+.contact {
+  background: var(--green-tint);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-top: 40px;
+}
+.contact p { margin: 0; }
+.contact p + p { margin-top: 8px; }
+
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sand-deep);
+  color: var(--ink-tertiary);
+  font-size: 14px;
+}
+footer a { color: var(--ink-tertiary); }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; padding: 0 18px 60px; }
+  header { padding-top: 40px; }
+  h1 { font-size: 28px; }
+  .lede, .claims li, .contact { padding: 18px 20px; }
+}
