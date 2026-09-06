@@ -10,23 +10,26 @@ not a 404. Static HTML and one stylesheet: no build step, no dependencies, no fo
 | `index.html` | Landing page, so the bare repo URL resolves |
 | `style.css` | The app's own palette, from `DesignSystem/Theme.swift` |
 
-## Publishing on GitHub Pages
+## Where this is published
 
-Pages on a **private** repository requires a paid GitHub plan, so this goes in its own public
-repository rather than the app's private one.
+Live since **2026-09-06** at [`Vultrn/gallery-gardener-site`](https://github.com/Vultrn/gallery-gardener-site),
+a separate **public** repo, because Pages on a private repository requires a paid GitHub plan and
+the app repo is private. Deployed from branch `main`, folder `/ (root)`, HTTPS enforced.
 
-1. Create a public repo, e.g. `gallery-gardener-site`.
-2. Copy the contents of this folder into it and push.
-3. Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
-4. Wait for the first deploy, then confirm both pages load over HTTPS.
+- Privacy Policy URL — <https://vultrn.github.io/gallery-gardener-site/privacy.html>
+- Support URL — <https://vultrn.github.io/gallery-gardener-site/support.html>
+- Landing page — <https://vultrn.github.io/gallery-gardener-site/>
 
-The URLs are then:
+### This folder is the source. Changing a page is two steps
 
-- `https://<username>.github.io/gallery-gardener-site/privacy.html`
-- `https://<username>.github.io/gallery-gardener-site/support.html`
+Nothing syncs the two repos. To update a page:
 
-Cloudflare Pages and Netlify work identically if a drag-and-drop is easier; both free tiers permit
-commercial use. Vercel's free Hobby tier is non-commercial, and this app sells a one-time unlock.
+1. Edit it **here**, and commit it here.
+2. Copy the changed files into a clone of `gallery-gardener-site` and push. Pages redeploys in
+   about a minute.
+
+Do both in the same sitting. A page edited only here is a promise the public copy is not making;
+a page edited only there is a change this repo has no record of.
 
 ## Keeping it honest
 
