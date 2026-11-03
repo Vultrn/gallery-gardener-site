@@ -25,6 +25,12 @@ the app repo is private. Deployed from branch `main`, folder `/ (root)`, HTTPS e
 - Overview — <https://vultrn.github.io/gallery-gardener-site/overview.html>
 - Landing page — <https://vultrn.github.io/gallery-gardener-site/>
 
+The app went live on **2026-11-04** at <https://apps.apple.com/us/app/gallery-gardener/id6809156824>. The landing page and the overview carry Apple's
+**Download on the App Store** badge, `img/app-store-badge.svg`, downloaded from Apple and
+unmodified, as Apple's guidelines require. Every page's footer links the store, and every page's
+`apple-itunes-app` meta tag shows Safari's Smart App Banner on an iPhone. **The badge is the US/UK
+English artwork**; a translated page would need that language's badge.
+
 ### This folder is the source. Changing a page is two steps
 
 Nothing syncs the two repos. To update a page:
