@@ -105,6 +105,16 @@ a:hover { color: var(--ink); }
 ul { margin: 0 0 16px; padding-left: 22px; }
 li { margin-bottom: 8px; }
 
+/* The listing's header art. It carries the headline, so it is not a decoration: the alt text
+   says what it says. The image is 21:9 and its words are centred, so it reads at any width. */
+.hero { margin: 0 0 28px; }
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
 .claims { list-style: none; padding: 0; margin: 0 0 8px; }
 .claims li {
   background: var(--sand);

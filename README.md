@@ -11,8 +11,8 @@ dependencies, no fonts to fetch.
 | `overview.html` | Who the app is for, and the seven-step tour. Linked from all three other pages |
 | `index.html` | Landing page, so the bare repo URL resolves |
 | `style.css` | The app's own palette, from `DesignSystem/Theme.swift`. Shared by every page |
-| `img/` | The screenshots `overview.html` draws. **Generated — see below** |
-| `sync-screenshots.sh` | Builds `img/` from the App Store capture set |
+| `img/` | The tour screenshots, the landing page's hero (`header.jpg`) and the link-preview image every page names in `og:image` (`share.jpg`). **Generated — see below** |
+| `sync-screenshots.sh` | Builds `img/` from the App Store listing's captures and header art |
 
 ## Where this is published
 
@@ -44,31 +44,44 @@ app changes, these pages change with it** — especially the iCloud choice and t
 answer about working offline.
 
 
-## The overview page's screenshots
+## The generated images
 
-`img/` is generated. Do not hand-edit it; run `./sync-screenshots.sh` instead. It reads from two
-capture sets and the first one wins:
+`img/` is generated. Do not hand-edit it; run `./sync-screenshots.sh` instead. Only `app-icon.png`
+is left alone.
+
+**The tour shows the App Store listing's library**, so the site and the store agree on what a
+library looks like. Each slot names its sources in full, in order of preference, and the first that
+exists wins:
 
 | Source | What it holds |
 | --- | --- |
-| `docs/screenshots/app-store-6.5-real/` | Captures against a library of **real photographs** — preferred |
-| `docs/screenshots/app-store-6.5/` | The same screens with placeholder swatches — fallback |
+| `docs/screenshots/listing-6.9/` | 6.9-inch captures for the listing: onboarding, Timeline with months marked Done |
+| `docs/store-listing/frames/captures/` | The real-photo captures with their numbers repainted to the listing's library by `render.sh` |
+| `docs/screenshots/app-store-6.5-real/` | Real-photo captures that needed no repainting: the completion screen and the card |
+| `docs/screenshots/app-store-6.5/` | Placeholder swatches — the last-resort fallback in every row |
 
 Each shot is resampled to 640px wide and written as JPEG, because the page draws them at 230pt and
 a 1242px PNG of photographs is roughly ten times the bytes for nothing visible. `sips` does the work
-and ships with macOS.
+and ships with macOS. The 6.9-inch captures are a hair taller, so their `<img>` height is 1390, not
+1385; **re-sourcing a slot to a different device means checking that attribute.**
 
-**The mapping is explicit, and it is the point of the script.** The two sets number their files
-differently — `09-` is the completion screen in one and the commit sheet in the other — so matching
+**The mapping is explicit, and it is the point of the script.** The sets number their files
+differently — `09-` is the completion screen in one and the commit sheet in another — so matching
 on filename silently puts the wrong picture under a caption. The `slots` table at the top of the
-script names the source file in each set, and publishes it under a slot name (`5-commit.jpg`) that
-the HTML refers to. **Re-numbering a capture set means editing that table, not the HTML.**
+script names every source, and publishes it under a slot name (`5-commit.jpg`) that the HTML refers
+to. **Re-numbering a capture set means editing that table, not the HTML.**
 
-Pass `--base-only` to ignore the real set while it is mid-capture.
+The same run builds `header.jpg` and `share.jpg` from the listing's header art,
+`docs/store-listing/frames/out/header.png`. `share.jpg` is a centred 1200×630 crop, the size link
+previews expect. **The `og:` tags use absolute URLs**, because a preview crawler resolves nothing,
+so they name the live address and break if the site moves.
+
+Pass `--base-only` to use only the placeholder set.
 
 ### If you re-shoot a screen, re-read its caption
 
 The words beside each screenshot describe what is in that screenshot. Two of them had to change
 when the real captures landed: the grid shot is the whole library rather than a screenshots set, and
-there is no capture of Home offering **Resume**, so step 7 shows the Timeline and says so. A new
+there is no capture of Home offering **Resume**, so step 7 shows the Timeline and says so. Step 1
+changed again on 2026-11-03, when the onboarding copy did. A new
 capture of the same slot can quietly make its caption wrong.
