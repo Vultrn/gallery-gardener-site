@@ -10,6 +10,7 @@ dependencies, no fonts to fetch.
 | `support.html` | **Support URL** — App Store Connect → the version page |
 | `overview.html` | Who the app is for, and the seven-step tour. Linked from all three other pages |
 | `index.html` | Landing page, so the bare repo URL resolves |
+| `favicon.ico`, `img/icon-192.png`, `img/apple-touch-icon.png` | The browser-tab and home-screen icons, made from `Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`. The first two carry iOS's rounded mask; the touch icon stays square because iOS masks it itself. `favicon.ico` sits at the root because some crawlers ask for it there without reading the page |
 | `style.css` | The app's own palette, from `DesignSystem/Theme.swift`. Shared by every page |
 | `img/` | The tour screenshots, the landing page's hero (`header.jpg`) and the link-preview image every page names in `og:image` (`share.jpg`). **Generated — see below** |
 | `sync-screenshots.sh` | Builds `img/` from the App Store listing's captures and header art |
